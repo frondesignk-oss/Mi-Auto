@@ -45,11 +45,12 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Mi-Auto.apk
 
       - name: Publicar APK para descargar
         uses: actions/upload-artifact@v4
         with:
-          name: Mi-Auto-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Mi-Auto
+          path: android/app/build/outputs/apk/debug/Mi-Auto.apk
           if-no-files-found: error
           retention-days: 30
