@@ -153,7 +153,7 @@ function importTextBackup(raw){
  return imported;
 }
 function bk(){
- app.innerHTML='<div class="top"><button class="s" onclick="nav(\\'home\\')">←</button><h1>Exportar / Importar</h1></div><div class="card"><h2>Respaldo de datos (archivo de texto)</h2><div class="mu" style="margin-top:8px">Exportá todos tus registros a un archivo .txt. Para recuperar tus datos, elegí ese mismo archivo desde Importar.</div><div class="row"><button id="ex">Exportar archivo</button><button class="s" id="im">Importar archivo</button></div><input id="fi" type="file" accept=".txt,text/plain" style="display:none"><div id="ms" class="mu" style="margin-top:10px"></div></div>';
+ app.innerHTML='<div class="top"><button class="s" onclick="nav(&quot;home&quot;)">←</button><h1>Exportar / Importar</h1></div><div class="card"><h2>Respaldo de datos (archivo de texto)</h2><div class="mu" style="margin-top:8px">Exportá todos tus registros a un archivo .txt. Para recuperar tus datos, elegí ese mismo archivo desde Importar.</div><div class="row"><button id="ex">Exportar archivo</button><button class="s" id="im">Importar archivo</button></div><input id="fi" type="file" accept=".txt,text/plain" style="display:none"><div id="ms" class="mu" style="margin-top:10px"></div></div>';
  var ms=document.getElementById("ms"),fi=document.getElementById("fi");
  document.getElementById("ex").onclick=function(){try{exportText();ms.textContent="Se generó el archivo de respaldo."}catch(e){ms.textContent="No se pudo generar el archivo."}};
  document.getElementById("im").onclick=function(){fi.click()};
