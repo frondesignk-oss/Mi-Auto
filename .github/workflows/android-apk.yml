@@ -8,6 +8,7 @@ on:
       - 'index (1).html'
       - 'native.js'
       - 'scripts/patch-android.js'
+      - 'assets/app-icon.svg'
       - 'package.json'
       - 'capacitor.config.json'
       - '.github/workflows/android-apk.yml'
