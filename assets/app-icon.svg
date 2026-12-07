@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#8c9bb0"/><stop offset="1" stop-color="#eaf5ff"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00c8ff"/><stop offset="1" stop-color="#0754ff"/></linearGradient>
+ <linearGradient id="car" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#dce8f8"/><stop offset="1" stop-color="#71849e"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#aab8ca"/><stop offset="1" stop-color="#526176"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<rect width="512" height="512" rx="92" fill="#05080e"/>
+<rect x="9" y="9" width="494" height="494" rx="82" fill="none" stroke="url(#frame)" stroke-width="12"/>
+<rect x="20" y="20" width="472" height="472" rx="72" fill="none" stroke="#087dff" stroke-width="5" opacity=".9"/>
+<path d="M112 214 A145 145 0 0 1 400 214" fill="none" stroke="#12304d" stroke-width="28" stroke-linecap="round"/>
+<path d="M112 214 A145 145 0 0 1 190 88" fill="none" stroke="#31e45c" stroke-width="23" stroke-linecap="round"/>
+<path d="M190 88 A145 145 0 0 1 321 88" fill="none" stroke="#ffe52d" stroke-width="23"/>
+<path d="M321 88 A145 145 0 0 1 400 214" fill="none" stroke="#ff3d24" stroke-width="23" stroke-linecap="round"/>
+<path d="M253 200 L355 105" stroke="#dcecff" stroke-width="12" stroke-linecap="round"/>
+<path d="M111 270 L132 210 Q143 178 178 169 L335 169 Q369 177 383 210 L402 270 L402 324 Q402 344 380 344 L132 344 Q110 344 110 324Z" fill="#000" opacity=".65" filter="url(#shadow)"/>
+<path d="M105 268 L129 211 Q141 179 176 170 L336 170 Q371 179 384 211 L407 268 L407 322 Q407 345 384 345 L128 345 Q105 345 105 322Z" fill="url(#car)" stroke="#fff" stroke-width="7"/>
+<path d="M151 211 Q163 188 184 185 L329 185 Q351 190 365 211 L378 245 L136 245Z" fill="#08172b" stroke="#c9e9ff" stroke-width="5"/>
+<path d="M117 270 L169 258 L190 280 L120 291Z M395 270 L343 258 L322 280 L392 291Z" fill="#00baff" stroke="#e8faff" stroke-width="4"/>
+<path d="M190 267 H322 L345 298 H167Z" fill="#0a1523" stroke="#7d91aa" stroke-width="5"/>
+<path d="M173 314 H339" stroke="#34465d" stroke-width="9" stroke-linecap="round"/>
+<path d="M116 324 H396" stroke="#f3f8ff" stroke-width="6" opacity=".8"/>
+<path d="M80 384 C145 348 213 344 278 365" fill="none" stroke="url(#blue)" stroke-width="22" stroke-linecap="round"/>
+<path d="M112 418 L340 324" stroke="#071a31" stroke-width="52" stroke-linecap="round" filter="url(#shadow)"/>
+<path d="M112 410 L340 316" stroke="url(#steel)" stroke-width="38" stroke-linecap="round"/>
+<path d="M112 410 L340 316" stroke="#f5faff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<path d="M320 307 L377 284 Q394 278 406 291 L423 309 L395 323 L377 313 L356 340" fill="none" stroke="url(#steel)" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="112" cy="410" r="20" fill="#0b1626" stroke="#dce8f8" stroke-width="9"/>
+<path d="M62 123 L80 106 L98 123 L92 142 L68 142Z" fill="#e8f5ff" opacity=".9"/>
+<path d="M416 128 L432 110 L448 128 L443 145 L421 145Z" fill="#e8f5ff" opacity=".9"/>
+</svg>
