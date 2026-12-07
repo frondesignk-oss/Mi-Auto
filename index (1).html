@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mantenimiento del auto</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#1a1d21;--mu:#6b7280;--ac:#1d6fe8;--acx:#fff;--bd:#e3e6ea;--dg:#d33;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111316;--card:#1c1f24;--tx:#eceef1;--mu:#9aa1ab;--ac:#4b8df5;--acx:#0b0d10;--bd:#2c3036;--dg:#ff6b6b}}
+:root[data-theme="dark"]{--bg:#111316;--card:#1c1f24;--tx:#eceef1;--mu:#9aa1ab;--ac:#4b8df5;--acx:#0b0d10;--bd:#2c3036;--dg:#ff6b6b}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+html{background:#131313}
+body{margin:0;min-height:100%;display:flex;align-items:flex-start;background:transparent;color:var(--tx);font:16px/1.4 system-ui,-apple-system,Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 800' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231d2b4a'/%3E%3Cstop offset='.55' stop-color='%23b5476b'/%3E%3Cstop offset='.8' stop-color='%23f08a4b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='800' fill='url(%23g)'/%3E%3Ccircle cx='290' cy='560' r='60' fill='%23ffd27a' opacity='.9'/%3E%3Cpath d='M0 640 L60 600 L120 640 L200 585 L280 640 L340 605 L400 640 V800 H0Z' fill='%23231b33' opacity='.8'/%3E%3Crect y='690' width='400' height='110' fill='%23181a20'/%3E%3Crect y='688' width='400' height='4' fill='%23f0f0f0' opacity='.5'/%3E%3Cpath d='M20 760 H70 M120 760 H170 M220 760 H270 M320 760 H370' stroke='%23ffd27a' stroke-width='4'/%3E%3Cpath d='M40 700 L62 682 Q72 670 102 666 L150 642 Q175 624 215 624 L270 624 Q300 628 322 652 L350 666 Q372 672 372 692 L372 708 L40 708Z' fill='%23d93a3a'/%3E%3Cpath d='M158 648 Q180 632 212 632 H262 Q284 634 300 652 Z' fill='%239fd3ff' opacity='.85'/%3E%3Ccircle cx='105' cy='710' r='23' fill='%23111'/%3E%3Ccircle cx='105' cy='710' r='11' fill='%23aaa'/%3E%3Ccircle cx='310' cy='710' r='23' fill='%23111'/%3E%3Ccircle cx='310' cy='710' r='11' fill='%23aaa'/%3E%3C/svg%3E") center bottom/cover no-repeat}
+main{max-width:520px;width:100%;margin:0 auto;padding:16px;text-align:center}
+body::before{background:linear-gradient(27deg,#151515 5px,transparent 5px) 0 5px,linear-gradient(207deg,#151515 5px,transparent 5px) 10px 0,linear-gradient(27deg,#222 5px,transparent 5px) 0 10px,linear-gradient(207deg,#222 5px,transparent 5px) 10px 5px,linear-gradient(90deg,#1b1b1b 10px,transparent 10px),linear-gradient(#1d1d1d 25%,#1a1a1a 25%,#1a1a1a 50%,transparent 50%,transparent 75%,#242424 75%,#242424);background-color:#131313;background-size:20px 20px}
+h1{font-size:22px;margin:4px 0 16px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+h2{font-size:18px;margin:0 0 4px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+.mu{color:var(--mu);font-size:14px}
+.big{font-size:28px;font-weight:700;margin:6px 0 2px}
+.row{display:flex;gap:8px;margin-top:12px}
+button{font:inherit;border:0;border-radius:10px;padding:12px;flex:1;cursor:pointer;background:var(--ac);color:var(--acx);font-weight:600}
+button.s{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+button.d{background:transparent;color:var(--dg);border:1px solid var(--dg);flex:0;padding:6px 10px;font-size:13px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+button.d.on{background:var(--dg);color:#fff}
+.fb{position:relative;flex:1;overflow:hidden;border-radius:10px;border:1px solid var(--ac);color:var(--ac);font-weight:600;padding:12px;cursor:pointer;text-align:center}
+.fb input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}
+label{display:block;font-size:14px;color:var(--mu);margin:12px 0 4px}
+input,textarea{width:100%;text-align:center;font:inherit;padding:11px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+.top{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}
+.top button{flex:0;padding:8px 12px;background:var(--card)}
+.top h1{margin:0}
+.nx{background:var(--bg);border-radius:10px;padding:10px;margin-top:12px;text-align:center}
+.nx b{font-size:22px}
+.h{border-top:1px solid var(--bd);padding:12px 0}
+.h:first-child{border-top:0}
+.hh{display:flex;justify-content:center;align-items:center;gap:12px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var CATS={aceite:{n:"Cambio de aceite",i:10000},correa:{n:"Cambio de correa",i:40000},cubiertas:{n:"Cubiertas",i:10000},frenos:{n:"Frenos",i:10000},otros:{n:"Otros",i:10000,txt:1}};
+var D={};
+try{D=JSON.parse(localStorage.getItem("mant_auto")||"{}")}catch(e){D={}}
+Object.keys(CATS).forEach(function(k){if(!D[k])D[k]={i:CATS[k].i,e:[]}});
+function save(){try{localStorage.setItem("mant_auto",JSON.stringify(D))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var P=null,TR='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg>';
+function nf(n){return String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+function num(s){var d=String(s).replace(/\D/g,"");return d?parseInt(d,10):NaN}
+function mask(el){var p=el.selectionStart,l=el.value.length,n=num(el.value);el.value=isNaN(n)?"":nf(n);var np=Math.max(0,p+(el.value.length-l));try{el.setSelectionRange(np,np)}catch(e){}}
+function fd(s){var p=s.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function last(k){var e=D[k].e;return e.length?e.slice().sort(function(a,b){return b.km-a.km})[0]:null}
+var app=document.getElementById("app");
+function nav(v,k){location.hash=v+(k?"-"+k:"")}
+function render(){
+  var h=location.hash.slice(1).split("-"),v=h[0]||"home",k=h[1];
+  if(k&&!CATS[k]){v="home"}
+  if(v=="home")home();else if(v=="otros")otros();else if(v=="add")add(k);else if(v=="hist")hist(k);else if(v=="bk")bk();else home();
+  window.scrollTo(0,0);
+}
+function card(k){
+  var l=last(k);
+  return '<div class="card"><h2>'+CATS[k].n+'</h2>'+
+  (l?'<div class="nx"><span class="mu">Próximo cambio</span><br><b>'+nf(l.km+l.i)+' km</b></div><div class="mu" style="margin-top:8px">Último: '+nf(l.km)+' km · '+fd(l.f)+'</div>':'<div class="mu" style="margin-top:8px">Sin registros todavía</div>')+
+  '<div class="row"><button onclick="nav(\'add\',\''+k+'\')">Agregar</button><button class="s" onclick="nav(\'hist\',\''+k+'\')">Historial</button></div></div>';
+}
+function home(){
+  app.innerHTML='<h1>Mantenimiento del auto</h1>'+card("aceite")+card("correa")+'<button style="width:100%" onclick="nav(\'otros\')">Otros</button>'+'<button class="s" style="width:100%;margin-top:10px;background:var(--card)" onclick="nav(\'bk\')">Exportar / Importar</button>';
+}
+function otros(){
+  var s='<div class="top"><button class="s" onclick="nav(\'home\')">←</button><h1>Otros</h1></div>';
+  ["cubiertas","frenos","otros"].forEach(function(k){s+=card(k)});
+  app.innerHTML=s;
+}
+function back(k){return(k=="cubiertas"||k=="frenos"||k=="otros")?"otros":"home"}
+function add(k){
+  var c=CATS[k],l=last(k),today=new Date(),
+  t=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+  app.innerHTML='<div class="top"><button class="s" onclick="nav(\''+back(k)+'\')">←</button><h1>'+c.n+'</h1></div><div class="card">'+
+  '<label>Fecha</label><input type="date" id="f" value="'+t+'">'+
+  '<label>Kilómetros actuales</label><input type="text" id="km" inputmode="numeric" autocomplete="off" placeholder="Ej: 85.000">'+
+  '<label>Costo ($)</label><input type="text" id="co" inputmode="numeric" autocomplete="off" placeholder="Ej: 45.000">'+
+  '<label>Valor fijo (km hasta el próximo)</label><input type="text" id="iv" inputmode="numeric" autocomplete="off" value="'+nf(D[k].i)+'">'+
+  (c.txt?'<label>Detalle</label><textarea id="tx" rows="3" placeholder="Escribí lo que hiciste"></textarea>':'')+
+  '<div class="nx"><span class="mu">Próximo cambio</span><br><b id="pr">—</b></div>'+
+  '<div class="row"><button id="sv">Guardar</button></div><div id="er" class="mu" style="color:var(--dg);margin-top:8px"></div></div>';
+  var km=document.getElementById("km"),iv=document.getElementById("iv"),pr=document.getElementById("pr");
+  function up(){var a=num(km.value),b=num(iv.value);pr.textContent=(a>=0&&b>0)?nf(a+b)+" km":"—"}
+  [km,iv,document.getElementById("co")].forEach(function(el){el.oninput=function(){mask(el);up()}});
+  document.getElementById("sv").onclick=function(){
+    var a=num(km.value),b=num(iv.value),f=document.getElementById("f").value,co=num(document.getElementById("co").value)||0;
+    if(!f||!(a>=0)||!(b>0)){document.getElementById("er").textContent="Completá fecha, kilómetros y valor fijo.";return}
+    D[k].i=b;
+    D[k].e.push({f:f,km:a,c:co,i:b,t:c.txt?document.getElementById("tx").value.trim():""});
+    save();nav(back(k));
+  };
+}
+function hist(k){
+  var e=D[k].e.map(function(x,ix){return{x:x,ix:ix}}).sort(function(a,b){return b.x.km-a.x.km});
+  var s='<div class="top"><button class="s" onclick="nav(\''+back(k)+'\')">←</button><h1>Historial</h1></div><div class="card"><h2>'+CATS[k].n+'</h2>';
+  if(!e.length)s+='<div class="mu">Sin registros todavía</div>';
+  e.forEach(function(o){var x=o.x;
+    s+='<div class="h"><div class="hh"><b>'+fd(x.f)+'</b><button class="d'+(P===k+o.ix?' on':'')+'" onclick="del(\''+k+'\','+o.ix+')" aria-label="Borrar">'+(P===k+o.ix?'¿Borrar? ':'')+TR+'</button></div>'+
+    '<div>'+nf(x.km)+' km · $ '+nf(x.c)+'</div><div class="mu">Próximo: '+nf(x.km+x.i)+' km (+'+nf(x.i)+')</div>'+
+    (x.t?'<div style="margin-top:4px">'+esc(x.t)+'</div>':'')+'</div>';
+  });
+  app.innerHTML=s+'</div>';
+}
+function del(k,ix){var id=k+ix;if(P!==id){P=id;hist(k);return}D[k].e.splice(ix,1);P=null;save();hist(k)}
+var DL=null;
+try{if(window.claude&&claude.use)claude.use("downloads").then(function(d){DL=d}).catch(function(){})}catch(e){}
+function pl(){return{app:"mantenimiento-auto",v:1,d:D}}
+function key(x){return[x.f,x.km,x.c,x.i,x.t].join("|")}
+function imp(txt){var o;try{o=JSON.parse(txt)}catch(e){return -1}if(o&&o.d)o=o.d;if(!o||typeof o!="object")return -1;var add=0,ok=0;
+ Object.keys(CATS).forEach(function(k){var s=o[k];if(!s||!Array.isArray(s.e))return;ok=1;var had=D[k].e.length,seen={};D[k].e.forEach(function(x){seen[key(x)]=1});
+  s.e.forEach(function(x){if(!x||typeof x.f!="string"||!/^\d{4}-\d{2}-\d{2}$/.test(x.f))return;var n={f:x.f,km:Number(x.km),c:Number(x.c)||0,i:Number(x.i),t:typeof x.t=="string"?x.t:""};if(!isFinite(n.km)||n.km<0||!(n.i>0))return;var q=key(n);if(seen[q])return;seen[q]=1;D[k].e.push(n);add++});
+  if(!had&&Number(s.i)>0)D[k].i=Number(s.i)});
+ if(!ok)return -1;save();return add}
+function bk(){
+ app.innerHTML=`<div class="top"><button class="s" onclick="nav('home')">←</button><h1>Exportar / Importar</h1></div><div class="card"><div class="mu">Para cambiar de celular: en este tocá Copiar texto y mandátelo (por ejemplo por WhatsApp). En el nuevo, pegá el texto abajo y tocá Importar. Se suman los registros nuevos, sin borrar los que ya tenés.</div><div class="row"><button id="ex">Exportar archivo</button><button class="s" id="cp">Copiar texto</button></div><textarea id="ou" readonly rows="5" style="display:none;text-align:left;font:12px monospace;margin-top:10px"></textarea><label>Para importar, pegá acá el texto copiado</label><textarea id="tt" rows="6" style="text-align:left;font:12px monospace" placeholder="Pegá el texto exportado"></textarea><div class="row"><button id="it">Importar</button></div><div id="ms" class="mu" style="margin-top:10px"></div></div>`;
+ var tt=document.getElementById("tt"),ms=document.getElementById("ms");
+ function say(t){ms.textContent=t}
+ function run(txt){var r=imp(txt);say(r<0?"El archivo o texto no es válido.":"Se importaron "+r+" registros nuevos.");if(r>=0)tt.value=""}
+ tt.value=JSON.stringify(pl());
+ document.getElementById("ex").onclick=function(){
+  if(!DL){say("Usá Copiar texto.");return}
+  DL.save({filename:"mantenimiento-auto-"+new Date().toISOString().slice(0,10)+".txt",data:JSON.stringify(pl(),null,1)}).then(function(){say("Archivo listo.")}).catch(function(e){say(e&&e.code=="declined"?"Cancelaste la exportación.":"No se pudo exportar. Usá Copiar texto.")})};
+ 
+ tt.value="";
+ document.getElementById("it").onclick=function(){run(tt.value)};
+ document.getElementById("cp").onclick=function(){var tt=document.createElement("textarea");tt.value=JSON.stringify(pl());tt.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(tt);tt.select();var ok=function(){tt.remove();say("Texto copiado. Pegalo en un mensaje y mandatelo.")},ko=function(){var ou=document.getElementById("ou");tt.remove();ou.value=JSON.stringify(pl());ou.style.display="block";say("No se pudo copiar solo. Mantené apretado el texto de abajo, elegí Seleccionar todo y copialo.")};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tt.value).then(ok,function(){try{document.execCommand("copy")?ok():ko()}catch(e){ko()}})}else{document.execCommand("copy")?ok():ko()}}catch(e){ko()}}
+}
+window.addEventListener("hashchange",function(){P=null;render()});
+render();
+</script>
+</body>
+</html>
