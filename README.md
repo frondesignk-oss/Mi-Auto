@@ -24,10 +24,11 @@ Los datos se guardan en el propio dispositivo (almacenamiento local). No se sube
 2. Subilo a https://freewebtoapk.com/generator/download-apk
 3. Descargá e instalá el APK.
 
-## Cambiar de celular
+## Copias de seguridad y cambio de celular
 
-1. En el celular viejo: **Exportar / Importar → Copiar texto**.
-2. Mandate el texto (por ejemplo por WhatsApp).
-3. En el celular nuevo: pegalo en el cuadro y tocá **Importar**. Se suman los registros nuevos, sin borrar los existentes.
+- **Exportar archivo:** genera una copia `.txt` con todos los registros para guardarla en el dispositivo.
+- **Copiar texto:** permite compartir o guardar manualmente el respaldo.
+- **Importar archivo:** seleccioná un respaldo `.txt` o `.json` desde el teléfono.
+- **Importar texto:** también podés pegar el contenido de una copia.
 
-En el APK, "Exportar archivo" puede no estar disponible. Usá "Copiar texto".
+La importación agrega solamente registros nuevos y conserva los que ya existen. No borra el historial actual.
