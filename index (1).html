@@ -111,43 +111,53 @@ function hist(k){
   app.innerHTML=s+'</div>';
 }
 function del(k,ix){var id=k+ix;if(P!==id){P=id;hist(k);return}D[k].e.splice(ix,1);P=null;save();hist(k)}
-function pl(){return{app:"mantenimiento-auto",v:1,d:D}}
-function key(x){return[x.f,x.km,x.c,x.i,x.t].join("|")}
-function imp(txt){var o;try{o=JSON.parse(txt)}catch(e){return -1}if(o&&o.d)o=o.d;if(!o||typeof o!="object")return -1;var add=0,ok=0;
- Object.keys(CATS).forEach(function(k){var s=o[k];if(!s||!Array.isArray(s.e))return;ok=1;var had=D[k].e.length,seen={};D[k].e.forEach(function(x){seen[key(x)]=1});
-  s.e.forEach(function(x){if(!x||typeof x.f!="string"||!/^\d{4}-\d{2}-\d{2}$/.test(x.f))return;var n={f:x.f,km:Number(x.km),c:Number(x.c)||0,i:Number(x.i),t:typeof x.t=="string"?x.t:""};if(!isFinite(n.km)||n.km<0||!(n.i>0))return;var q=key(n);if(seen[q])return;seen[q]=1;D[k].e.push(n);add++});
-  if(!had&&Number(s.i)>0)D[k].i=Number(s.i)});
- if(!ok)return -1;save();return add}
+function escapeTextCell(value){return String(value==null?"":value).replace(/\\/g,"\\\\").replace(/\t/g,"\\t").replace(/\r/g,"\\r").replace(/\n/g,"\\n")}
+function splitTextRow(line){var cells=[],value="",escaped=false;for(var i=0;i<line.length;i++){var ch=line[i];if(escaped){value+=ch==="t"?"\t":ch==="n"?"\n":ch==="r"?"\r":ch;escaped=false}else if(ch==="\\"){escaped=true}else if(ch==="\t"){cells.push(value);value=""}else value+=ch}if(escaped)value+="\\";cells.push(value);return cells}
+function exportText(){
+ var lines=["MANTENIMIENTO_AUTO_V1","[INTERVALOS]","categoria\tkm"];
+ Object.keys(CATS).forEach(function(k){lines.push([k,D[k].i].map(escapeTextCell).join("\t"))});
+ Object.keys(CATS).forEach(function(k){
+  lines.push("["+k.toUpperCase()+"]","fecha\tkm\tcosto\tintervalo\tdetalle");
+  D[k].e.forEach(function(x){lines.push([x.f,x.km,x.c,x.i,x.t||""].map(escapeTextCell).join("\t"))});
+ });
+ var data=lines.join("\n");
+ if(window.AndroidBridge&&typeof window.AndroidBridge.saveTextFile==="function"){window.AndroidBridge.saveTextFile("mi-auto-respaldo.txt",data);return}
+ var blob=new Blob([data],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="mi-auto-respaldo.txt";document.body.appendChild(a);a.click();document.body.removeChild(a);
+ setTimeout(function(){URL.revokeObjectURL(url)},1500);
+}
+function importTextBackup(raw){
+ var clean=raw.replace(/^\uFEFF/,"");
+ if(clean.trim().charAt(0)==="{"){
+  var old=JSON.parse(clean);if(old&&old.d)old=old.d;
+  if(!old||typeof old!=="object")throw new Error("Formato de respaldo no reconocido.");
+  var legacy={};Object.keys(CATS).forEach(function(k){var src=old[k];legacy[k]={i:Number(src&&src.i)>0?Number(src.i):CATS[k].i,e:Array.isArray(src&&src.e)?src.e:[]}});return legacy;
+ }
+ var lines=clean.split(/\r?\n/);
+ if(!lines.length||lines[0].trim()!=="MANTENIMIENTO_AUTO_V1")throw new Error("El archivo no es un respaldo válido de Mi Auto.");
+ var imported={};Object.keys(CATS).forEach(function(k){imported[k]={i:CATS[k].i,e:[]}});
+ var section="";
+ lines.slice(1).forEach(function(line){
+  if(!line.trim())return;
+  if(line==="[INTERVALOS]"){section="intervalos";return}
+  if(/^\[[A-Z_]+\]$/.test(line)){section=line.slice(1,-1).toLowerCase();return}
+  if(line.indexOf("categoria\t")===0||line.indexOf("fecha\t")===0)return;
+  var v=splitTextRow(line);
+  if(section==="intervalos"){
+   var k=v[0],n=Number(v[1]);if(CATS[k]&&n>0)imported[k].i=n;
+  }else if(CATS[section]){
+   var x={f:v[0],km:Number(v[1]),c:Number(v[2])||0,i:Number(v[3]),t:v[4]||""};
+   if(/^\d{4}-\d{2}-\d{2}$/.test(x.f)&&isFinite(x.km)&&x.km>=0&&x.i>0)imported[section].e.push(x);
+  }
+ });
+ return imported;
+}
 function bk(){
- app.innerHTML=`<div class="top"><button class="s" onclick="nav('home')">←</button><h1>Exportar / Importar</h1></div><div class="card"><div class="mu">Guardá una copia de todos tus registros para cambiar de celular o conservar un respaldo. Al importar, los registros nuevos se agregan sin borrar los que ya tenés.</div><div class="row"><button id="ex">Exportar archivo</button><button class="s" id="cp">Copiar texto</button></div><textarea id="ou" readonly rows="5" style="display:none;text-align:left;font:12px monospace;margin-top:10px"></textarea><label>Importar desde un archivo</label><label class="fb">Seleccionar archivo .txt o .json<input id="fi" type="file" accept=".txt,.json,application/json,text/plain"></label><label>O pegá acá el texto de la copia</label><textarea id="tt" rows="6" style="text-align:left;font:12px monospace" placeholder="Pegá el texto exportado"></textarea><div class="row"><button id="it">Importar texto</button></div><div id="ms" class="mu" style="margin-top:10px"></div></div>`;
- var tt=document.getElementById("tt"),ms=document.getElementById("ms");
- function say(t){ms.textContent=t}
- function run(txt){var r=imp(txt);say(r<0?"El archivo o texto no es válido.":"Se importaron "+r+" registros nuevos.");if(r>=0)tt.value=""}
- function backup(){return JSON.stringify(pl(),null,2)}
- document.getElementById("ex").onclick=function(){
-  var data=backup(),blob=new Blob([data],{type:"application/json;charset=utf-8"});
-  var url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download="mi-auto-"+new Date().toISOString().slice(0,10)+".txt";
-  a.style.display="none";document.body.appendChild(a);
-  try{a.click();say("Se preparó la copia. Si no aparece la descarga, tocá «Copiar texto».")}
-  catch(e){var ou=document.getElementById("ou");ou.value=data;ou.style.display="block";say("No se pudo descargar automáticamente. Copiá el texto de la copia.")}
-  setTimeout(function(){URL.revokeObjectURL(url);a.remove()},1500);
- };
- document.getElementById("it").onclick=function(){if(!tt.value.trim()){say("Pegá primero el texto de la copia.");return}run(tt.value)};
- document.getElementById("fi").onchange=function(ev){
-  var file=ev.target.files&&ev.target.files[0];if(!file)return;
-  var reader=new FileReader();
-  reader.onload=function(){run(String(reader.result||""))};
-  reader.onerror=function(){say("No se pudo leer el archivo seleccionado.")};
-  reader.readAsText(file);
- };
- document.getElementById("cp").onclick=function(){
-  var data=backup();
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-   navigator.clipboard.writeText(data).then(function(){say("Copia realizada. Ya podés pegarla en un mensaje o guardarla.")},function(){showCopy(data)});
-  }else{showCopy(data)}
- };
- function showCopy(data){var ou=document.getElementById("ou");ou.value=data;ou.style.display="block";ou.focus();ou.select();say("Seleccioná y copiá el texto de la copia.")}
+ app.innerHTML='<div class="top"><button class="s" onclick="nav(\\'home\\')">←</button><h1>Exportar / Importar</h1></div><div class="card"><h2>Respaldo de datos (archivo de texto)</h2><div class="mu" style="margin-top:8px">Exportá todos tus registros a un archivo .txt. Para recuperar tus datos, elegí ese mismo archivo desde Importar.</div><div class="row"><button id="ex">Exportar archivo</button><button class="s" id="im">Importar archivo</button></div><input id="fi" type="file" accept=".txt,text/plain" style="display:none"><div id="ms" class="mu" style="margin-top:10px"></div></div>';
+ var ms=document.getElementById("ms"),fi=document.getElementById("fi");
+ document.getElementById("ex").onclick=function(){try{exportText();ms.textContent="Se generó el archivo de respaldo."}catch(e){ms.textContent="No se pudo generar el archivo."}};
+ document.getElementById("im").onclick=function(){fi.click()};
+ fi.onchange=function(ev){var file=ev.target.files&&ev.target.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(){try{D=importTextBackup(String(reader.result||""));save();ms.textContent="Datos recuperados correctamente.";render()}catch(err){ms.textContent=err.message||"No se pudo leer el archivo."}fi.value=""};reader.onerror=function(){ms.textContent="No se pudo leer el archivo seleccionado.";fi.value=""};reader.readAsText(file)};
 }
 window.addEventListener("hashchange",function(){P=null;render()});
 render();
