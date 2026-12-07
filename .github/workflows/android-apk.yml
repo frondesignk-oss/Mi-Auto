@@ -38,6 +38,9 @@ jobs:
       - name: Crear proyecto Android
         run: npx cap add android
 
+      - name: Instalar selector nativo de archivos
+        run: node scripts/patch-android.js
+
       - name: Sincronizar aplicación
         run: npx cap sync android
 
