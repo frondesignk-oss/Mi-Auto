@@ -111,8 +111,6 @@ function hist(k){
   app.innerHTML=s+'</div>';
 }
 function del(k,ix){var id=k+ix;if(P!==id){P=id;hist(k);return}D[k].e.splice(ix,1);P=null;save();hist(k)}
-var DL=null;
-try{if(window.claude&&claude.use)claude.use("downloads").then(function(d){DL=d}).catch(function(){})}catch(e){}
 function pl(){return{app:"mantenimiento-auto",v:1,d:D}}
 function key(x){return[x.f,x.km,x.c,x.i,x.t].join("|")}
 function imp(txt){var o;try{o=JSON.parse(txt)}catch(e){return -1}if(o&&o.d)o=o.d;if(!o||typeof o!="object")return -1;var add=0,ok=0;
@@ -121,19 +119,35 @@ function imp(txt){var o;try{o=JSON.parse(txt)}catch(e){return -1}if(o&&o.d)o=o.d
   if(!had&&Number(s.i)>0)D[k].i=Number(s.i)});
  if(!ok)return -1;save();return add}
 function bk(){
- app.innerHTML=`<div class="top"><button class="s" onclick="nav('home')">←</button><h1>Exportar / Importar</h1></div><div class="card"><div class="mu">Para cambiar de celular: en este tocá Copiar texto y mandátelo (por ejemplo por WhatsApp). En el nuevo, pegá el texto abajo y tocá Importar. Se suman los registros nuevos, sin borrar los que ya tenés.</div><div class="row"><button id="ex">Exportar archivo</button><button class="s" id="cp">Copiar texto</button></div><textarea id="ou" readonly rows="5" style="display:none;text-align:left;font:12px monospace;margin-top:10px"></textarea><label>Para importar, pegá acá el texto copiado</label><textarea id="tt" rows="6" style="text-align:left;font:12px monospace" placeholder="Pegá el texto exportado"></textarea><div class="row"><button id="it">Importar</button></div><div id="ms" class="mu" style="margin-top:10px"></div></div>`;
+ app.innerHTML=`<div class="top"><button class="s" onclick="nav('home')">←</button><h1>Exportar / Importar</h1></div><div class="card"><div class="mu">Guardá una copia de todos tus registros para cambiar de celular o conservar un respaldo. Al importar, los registros nuevos se agregan sin borrar los que ya tenés.</div><div class="row"><button id="ex">Exportar archivo</button><button class="s" id="cp">Copiar texto</button></div><textarea id="ou" readonly rows="5" style="display:none;text-align:left;font:12px monospace;margin-top:10px"></textarea><label>Importar desde un archivo</label><label class="fb">Seleccionar archivo .txt o .json<input id="fi" type="file" accept=".txt,.json,application/json,text/plain"></label><label>O pegá acá el texto de la copia</label><textarea id="tt" rows="6" style="text-align:left;font:12px monospace" placeholder="Pegá el texto exportado"></textarea><div class="row"><button id="it">Importar texto</button></div><div id="ms" class="mu" style="margin-top:10px"></div></div>`;
  var tt=document.getElementById("tt"),ms=document.getElementById("ms");
  function say(t){ms.textContent=t}
  function run(txt){var r=imp(txt);say(r<0?"El archivo o texto no es válido.":"Se importaron "+r+" registros nuevos.");if(r>=0)tt.value=""}
- tt.value=JSON.stringify(pl());
+ function backup(){return JSON.stringify(pl(),null,2)}
  document.getElementById("ex").onclick=function(){
-  if(!DL){say("Usá Copiar texto.");return}
-  DL.save({filename:"mantenimiento-auto-"+new Date().toISOString().slice(0,10)+".txt",data:JSON.stringify(pl(),null,1)}).then(function(){say("Archivo listo.")}).catch(function(e){say(e&&e.code=="declined"?"Cancelaste la exportación.":"No se pudo exportar. Usá Copiar texto.")})};
- 
- tt.value="";
- document.getElementById("it").onclick=function(){run(tt.value)};
- document.getElementById("cp").onclick=function(){var tt=document.createElement("textarea");tt.value=JSON.stringify(pl());tt.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(tt);tt.select();var ok=function(){tt.remove();say("Texto copiado. Pegalo en un mensaje y mandatelo.")},ko=function(){var ou=document.getElementById("ou");tt.remove();ou.value=JSON.stringify(pl());ou.style.display="block";say("No se pudo copiar solo. Mantené apretado el texto de abajo, elegí Seleccionar todo y copialo.")};
-  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tt.value).then(ok,function(){try{document.execCommand("copy")?ok():ko()}catch(e){ko()}})}else{document.execCommand("copy")?ok():ko()}}catch(e){ko()}}
+  var data=backup(),blob=new Blob([data],{type:"application/json;charset=utf-8"});
+  var url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="mi-auto-"+new Date().toISOString().slice(0,10)+".txt";
+  a.style.display="none";document.body.appendChild(a);
+  try{a.click();say("Se preparó la copia. Si no aparece la descarga, tocá «Copiar texto».")}
+  catch(e){var ou=document.getElementById("ou");ou.value=data;ou.style.display="block";say("No se pudo descargar automáticamente. Copiá el texto de la copia.")}
+  setTimeout(function(){URL.revokeObjectURL(url);a.remove()},1500);
+ };
+ document.getElementById("it").onclick=function(){if(!tt.value.trim()){say("Pegá primero el texto de la copia.");return}run(tt.value)};
+ document.getElementById("fi").onchange=function(ev){
+  var file=ev.target.files&&ev.target.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){run(String(reader.result||""))};
+  reader.onerror=function(){say("No se pudo leer el archivo seleccionado.")};
+  reader.readAsText(file);
+ };
+ document.getElementById("cp").onclick=function(){
+  var data=backup();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(data).then(function(){say("Copia realizada. Ya podés pegarla en un mensaje o guardarla.")},function(){showCopy(data)});
+  }else{showCopy(data)}
+ };
+ function showCopy(data){var ou=document.getElementById("ou");ou.value=data;ou.style.display="block";ou.focus();ou.select();say("Seleccioná y copiá el texto de la copia.")}
 }
 window.addEventListener("hashchange",function(){P=null;render()});
 render();
