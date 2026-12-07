@@ -113,21 +113,42 @@ console.log('Plugin nativo de archivos instalado.');
 async function installLauncherIcon() {
   const sharp = require('sharp');
   const svgPath = path.join('assets', 'app-icon.svg');
-  const iconBuffer = await sharp(svgPath).resize(512, 512).png().toBuffer();
   const resRoot = path.join('android', 'app', 'src', 'main', 'res');
-  const entries = fs.readdirSync(resRoot, { withFileTypes: true });
-  for (const entry of entries) {
-    if (!entry.isDirectory() || !entry.name.startsWith('mipmap-')) continue;
-    const dir = path.join(resRoot, entry.name);
-    for (const name of ['ic_launcher.png', 'ic_launcher_round.png']) {
-      fs.writeFileSync(path.join(dir, name), iconBuffer);
-    }
-    for (const name of ['ic_launcher.xml', 'ic_launcher_round.xml']) {
-      const file = path.join(dir, name);
-      if (fs.existsSync(file)) fs.unlinkSync(file);
-    }
+
+  // Primer plano transparente con el arte centrado dentro de la zona segura.
+  let foregroundSvg = fs.readFileSync(svgPath, 'utf8')
+    .replace(/<rect\b[^>]*\/>/g, '')
+    .replace('</defs>', '</defs><g transform="translate(76 76) scale(0.70)">')
+    .replace('</svg>', '</g></svg>');
+
+  const legacySizes = { 'mipmap-mdpi': 48, 'mipmap-hdpi': 72, 'mipmap-xhdpi': 96, 'mipmap-xxhdpi': 144, 'mipmap-xxxhdpi': 192 };
+  const foregroundSizes = { 'mipmap-mdpi': 108, 'mipmap-hdpi': 162, 'mipmap-xhdpi': 216, 'mipmap-xxhdpi': 324, 'mipmap-xxxhdpi': 432 };
+
+  for (const [folder, size] of Object.entries(legacySizes)) {
+    const dir = path.join(resRoot, folder);
+    fs.mkdirSync(dir, { recursive: true });
+    const legacy = await sharp(svgPath).resize(size, size).png().toBuffer();
+    await sharp(legacy).png().toFile(path.join(dir, 'ic_launcher.png'));
+    await sharp(legacy).png().toFile(path.join(dir, 'ic_launcher_round.png'));
+    const foreground = await sharp(Buffer.from(foregroundSvg)).resize(foregroundSizes[folder], foregroundSizes[folder]).png().toBuffer();
+    await sharp(foreground).png().toFile(path.join(dir, 'ic_launcher_foreground.png'));
   }
-  console.log('Icono de Mi Auto instalado en los recursos de Android.');
+
+  const anydpi = path.join(resRoot, 'mipmap-anydpi-v26');
+  fs.mkdirSync(anydpi, { recursive: true });
+  const adaptive = '<?xml version="1.0" encoding="utf-8"?>\n' +
+    '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n' +
+    '    <background android:drawable="@color/ic_launcher_background" />\n' +
+    '    <foreground android:drawable="@mipmap/ic_launcher_foreground" />\n' +
+    '</adaptive-icon>\n';
+  fs.writeFileSync(path.join(anydpi, 'ic_launcher.xml'), adaptive);
+  fs.writeFileSync(path.join(anydpi, 'ic_launcher_round.xml'), adaptive);
+
+  const values = path.join(resRoot, 'values');
+  fs.mkdirSync(values, { recursive: true });
+  fs.writeFileSync(path.join(values, 'ic_launcher_background.xml'),
+    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#05080E</color>\n</resources>\n');
+  console.log('Iconos Android adaptativos y versiones anteriores instalados.');
 }
 
 installLauncherIcon().catch(error => {
