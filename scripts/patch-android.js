@@ -108,3 +108,29 @@ public class MainActivity extends BridgeActivity {
 `;
 fs.writeFileSync(mainActivity, activity);
 console.log('Plugin nativo de archivos instalado.');
+
+
+async function installLauncherIcon() {
+  const sharp = require('sharp');
+  const svgPath = path.join('assets', 'app-icon.svg');
+  const iconBuffer = await sharp(svgPath).resize(512, 512).png().toBuffer();
+  const resRoot = path.join('android', 'app', 'src', 'main', 'res');
+  const entries = fs.readdirSync(resRoot, { withFileTypes: true });
+  for (const entry of entries) {
+    if (!entry.isDirectory() || !entry.name.startsWith('mipmap-')) continue;
+    const dir = path.join(resRoot, entry.name);
+    for (const name of ['ic_launcher.png', 'ic_launcher_round.png']) {
+      fs.writeFileSync(path.join(dir, name), iconBuffer);
+    }
+    for (const name of ['ic_launcher.xml', 'ic_launcher_round.xml']) {
+      const file = path.join(dir, name);
+      if (fs.existsSync(file)) fs.unlinkSync(file);
+    }
+  }
+  console.log('Icono de Mi Auto instalado en los recursos de Android.');
+}
+
+installLauncherIcon().catch(error => {
+  console.error('No se pudo instalar el icono de Mi Auto:', error);
+  process.exit(1);
+});
